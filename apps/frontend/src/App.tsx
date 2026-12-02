@@ -205,14 +205,24 @@ export function App() {
             <code className="text-[#ffffff]">@firetell/firetell-client-sdk</code> &amp; Node.js
             Express
           </p>
-          <a
-            href="https://firetell.com/docs/developers/getting-started/authentication"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#ffffff] underline-offset-4 hover:underline"
-          >
-            Firetell Authentication Docs →
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="https://github.com/firetellcom/firetell-voice-ai-demo"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#ffffff] underline-offset-4 hover:underline"
+            >
+              GitHub Repository →
+            </a>
+            <a
+              href="https://firetell.com/docs/developers/getting-started/authentication"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#ffffff] underline-offset-4 hover:underline"
+            >
+              Firetell Authentication Docs →
+            </a>
+          </div>
         </div>
       </footer>
 

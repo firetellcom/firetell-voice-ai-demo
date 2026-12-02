@@ -1,32 +1,32 @@
 # Firetell Voice AI Browser Demo — Frontend
 
-Ứng dụng web demo gọi điện trực tiếp với **Firetell Voice AI** trên trình duyệt, xây dựng bằng **Vite**, **React**, **TypeScript**, **Tailwind CSS** và SDK chính thức [`@firetell/firetell-client-sdk`](https://www.npmjs.com/package/@firetell/firetell-client-sdk).
+Browser WebRTC client for the **Firetell Voice AI Demo**, built with **Vite**, **React**, **TypeScript**, **Tailwind CSS**, and [`@firetell/firetell-client-sdk`](https://www.npmjs.com/package/@firetell/firetell-client-sdk).
 
-## Tính năng chính
+## Features
 
-- **Trang giới thiệu & Visual sản phẩm**: Mô tả trực quan luồng kết nối WebRTC từ trình duyệt tới Voice AI Agent.
-- **Modal nhập số điện thoại Việt Nam**: Sử dụng `<dialog>` chuẩn HTML5, hỗ trợ định dạng `09x...`, `02x...`, `84...`, `+84...` và chọn nhanh số mẫu.
-- **Tích hợp `@firetell/firetell-client-sdk`**:
-  - Khởi tạo `FiretellClient(token, domain)` bằng Client JWT lấy từ Express backend.
-  - Khởi tạo `new Call(client, { to, from, isVideo: false })` và gọi `call.start()` để kết nối âm thanh WebRTC 2 chiều.
-  - Điều khiển trong cuộc gọi: **Mute/Unmute**, **Hold/Unhold**, **Bàn phím DTMF**, **Hang Up**.
-  - Đo mức âm thanh theo thời gian thực (Web Audio API) và hiển thị phụ đề hội thoại (`TRANSCRIPTION_DIALOGUE`) cùng tóm tắt sau cuộc gọi (`TRANSCRIPTION_COMPLETED`).
-- **Developer Inspector**: Ngăn kiểm tra JWT claims (đã ẩn secret), `call_id`, trạng thái `ICE`/`SSE` và nhật ký sự kiện SDK.
+- **Landing & Product Visual**: Introduces browser-based Voice AI calling with an interactive softphone preview, call-flow diagram, and live dialogue mockup.
+- **Vietnamese Phone Input Modal**: Native `<dialog>` modal supporting `09x...`, `02x...`, `84...`, and `+84...` formats with client-side E.164 normalization and quick sample presets.
+- **`@firetell/firetell-client-sdk` Integration**:
+  - Initializes `FiretellClient(token, domain)` using the Client JWT returned by the Express backend.
+  - Starts an outbound WebRTC call via `new Call(client, { to, from, isVideo: false })` and `call.start()`.
+  - Supports **Mute/Unmute**, **Hold/Unhold**, **DTMF Keypad**, and **Hang Up**.
+  - Renders live dual-channel Web Audio API metering, real-time transcription (`TRANSCRIPTION_DIALOGUE`), and post-call AI summary (`TRANSCRIPTION_COMPLETED`).
+- **Developer Inspector**: Collapsible drawer showing decoded Client JWT claims, `call_id`, `ICE`/`SSE` states, and live SDK event logs.
 
-## Cài đặt & Chạy local
+## Setup & Local Development
 
-> File [.npmrc](./.npmrc) đã cấu hình `@firetell:registry=https://registry.npmjs.org` để cài `@firetell/firetell-client-sdk` từ npmjs.
+> [`.npmrc`](./.npmrc) sets `@firetell:registry=https://registry.npmjs.org` so `@firetell/firetell-client-sdk` installs cleanly from npmjs.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Mặc định Vite chạy tại `http://localhost:5173` và proxy toàn bộ request `/api/*` sang Express backend ở `http://localhost:4000` (xem [vite.config.ts](./vite.config.ts)).
+Vite serves the app on `http://localhost:5173` and proxies `/api/*` requests to `http://localhost:4000` (configured in [vite.config.ts](./vite.config.ts)).
 
-## Biến môi trường
+## Environment Variables
 
-Không bắt buộc khi chạy local cùng Vite proxy. Nếu deploy frontend và backend ở hai domain khác nhau, tạo file `.env` từ `.env.example`:
+No `.env` file is required for local development with Vite's proxy. If deploying frontend and backend on separate origins, create `.env` from `.env.example`:
 
 ```env
 VITE_API_BASE_URL=https://api.yourdomain.com
@@ -34,28 +34,28 @@ VITE_API_BASE_URL=https://api.yourdomain.com
 
 ## Scripts
 
-- `npm run dev`: Chạy Vite dev server (`http://localhost:5173`)
-- `npm run build`: Kiểm tra TypeScript (`tsc -b`) và build production (`vite build`)
-- `npm run preview`: Xem trước bản build production
+- `npm run dev`: Start Vite dev server (`http://localhost:5173`)
+- `npm run build`: Type-check (`tsc -b`) and build for production (`vite build`)
+- `npm run preview`: Preview the production build locally
 
-## Cấu trúc thư mục
+## Directory Structure
 
 ```text
 src/
 ├── components/
-│   ├── ActiveCallConsole.tsx   # Giao diện cuộc gọi trực tiếp, điều khiển & transcript
-│   ├── HowItWorksSection.tsx   # Kiến trúc 3 bước & Developer Inspector
-│   ├── Navbar.tsx              # Thanh điều hướng & trạng thái backend
-│   ├── PhoneCallModal.tsx      # Modal <dialog> nhập số điện thoại VN
-│   └── VoiceHeroVisual.tsx     # Visual mô phỏng cuộc gọi Voice AI khi mới truy cập
+│   ├── ActiveCallConsole.tsx   # Live call controls, audio meter, DTMF, transcript & AI summary
+│   ├── HowItWorksSection.tsx   # 3-step architecture breakdown & Developer Inspector
+│   ├── Navbar.tsx              # Top navigation, backend status pill & GitHub link
+│   ├── PhoneCallModal.tsx      # Native <dialog> modal for Vietnamese phone input
+│   └── VoiceHeroVisual.tsx     # First-visit browser Voice AI product preview
 ├── hooks/
-│   └── useFiretellVoiceCall.ts # Quản lý vòng đời FiretellClient, Call & Web Audio API
+│   └── useFiretellVoiceCall.ts # FiretellClient, Call lifecycle & Web Audio API metering
 ├── services/
-│   └── voiceDemoApi.ts         # Gọi Express backend (/api/health, /api/client-token)
+│   └── voiceDemoApi.ts         # Express API client (/api/health, /api/client-token)
 ├── types/
-│   └── call.ts                 # TypeScript types cho state cuộc gọi & JWT
+│   └── call.ts                 # TypeScript interfaces for call state & JWT claims
 ├── utils/
-│   └── vnPhone.ts              # Validate & format số điện thoại Việt Nam
+│   └── vnPhone.ts              # Vietnamese phone number validation & formatting
 ├── App.tsx
 ├── index.css
 └── main.tsx

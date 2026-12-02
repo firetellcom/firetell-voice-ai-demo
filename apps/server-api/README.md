@@ -1,36 +1,36 @@
 # Firetell Voice AI Browser Demo — Backend (`server-api`)
 
-Backend **Node.js + Express + TypeScript** chịu trách nhiệm xác thực số điện thoại đầu vào và ký **Client JWT** (`HS256`) cho frontend sử dụng `@firetell/firetell-client-sdk`, tuân theo tài liệu [Firetell Authentication](https://firetell.com/docs/developers/getting-started/authentication.md).
+**Node.js + Express + TypeScript** server responsible for validating Vietnamese phone numbers and signing short-lived **Client JWT** tokens (`HS256`) for [`@firetell/firetell-client-sdk`](https://www.npmjs.com/package/@firetell/firetell-client-sdk), following the [Firetell Authentication Guide](https://firetell.com/docs/developers/getting-started/authentication.md).
 
-> **Bảo mật**: `FIRETELL_API_KEY_SECRET` (`sk-...`) chỉ nằm ở phía server và không bao giờ được gửi xuống trình duyệt.
+> **Security**: Your `FIRETELL_API_KEY_SECRET` (`sk-...`) stays strictly on the backend and is never exposed to client-side code.
 
-## Cài đặt & Cấu hình
+## Setup & Configuration
 
 ```bash
 npm install
 cp .env.example .env
 ```
 
-Cập nhật các biến trong `.env`:
+Configure the environment variables in `.env`:
 
-| Biến | Bắt buộc | Mô tả |
+| Variable | Required | Description |
 | :--- | :--- | :--- |
-| `PORT` | Không | Cổng Express server (mặc định `4000`) |
-| `FRONTEND_ORIGIN` | Không | Origin được phép CORS, phân tách bằng dấu phẩy (mặc định `http://localhost:5173`) |
-| `FIRETELL_API_KEY_SID` | Có | API Key SID (`sid-...`) lấy từ Firetell Console |
-| `FIRETELL_API_KEY_SECRET` | Có | API Key Secret (`sk-...`) dùng để ký JWT HS256 |
-| `FIRETELL_WORKSPACE_DOMAIN` | Có | Domain workspace (ví dụ `yourcompany.firetell.app`) |
-| `FIRETELL_CALL_FLOW_ID` | Có | Outbound Call Flow ID (`cf_...`) đã nối với Voice AI Agent |
-| `FIRETELL_DEMO_CALL_TO` | Không | Giá trị `to` mặc định truyền vào `new Call(client, { to })` (mặc định `voice-ai`) |
-| `FIRETELL_JWT_EXPIRES_IN` | Không | Thời hạn Client JWT (mặc định `1h`) |
+| `PORT` | No | Express server port (default: `4000`) |
+| `FRONTEND_ORIGIN` | No | Comma-separated allowed CORS origins (default: `http://localhost:5173`) |
+| `FIRETELL_API_KEY_SID` | Yes | API Key SID (`sid-...`) from Firetell Console |
+| `FIRETELL_API_KEY_SECRET` | Yes | API Key Secret (`sk-...`) used to sign HS256 JWTs |
+| `FIRETELL_WORKSPACE_DOMAIN` | Yes | Full workspace domain (e.g. `yourcompany.firetell.app`) |
+| `FIRETELL_CALL_FLOW_ID` | Yes | Outbound Call Flow ID (`cf_...`) routed to your Voice AI Agent |
+| `FIRETELL_DEMO_CALL_TO` | No | Default `to` target passed to `new Call(client, { to })` (default: `voice-ai`) |
+| `FIRETELL_JWT_EXPIRES_IN` | No | Client JWT lifetime (default: `1h`) |
 
 ## API Endpoints
 
 ### `GET /api/health`
-Kiểm tra trạng thái server và danh sách biến môi trường còn thiếu (nếu chưa cấu hình `.env`).
+Returns server health status and any missing required Firetell environment variables.
 
 ### `POST /api/client-token`
-Nhận số điện thoại Việt Nam, chuẩn hóa E.164 và phát hành Client JWT.
+Validates a Vietnamese phone number, normalizes it to E.164, and returns a signed Client JWT.
 
 **Request body:**
 ```json
@@ -53,17 +53,17 @@ Nhận số điện thoại Việt Nam, chuẩn hóa E.164 và phát hành Clien
 }
 ```
 
-**Claims trong Client JWT (`HS256`):**
+**Client JWT Claims (`HS256`):**
 - `iss`: `FIRETELL_API_KEY_SID`
 - `aud`: `"client-api"`
-- `sub`: `web_<digits>_<random_hex>` (tuân thủ quy tắc chỉ chứa `[a-zA-Z0-9_.-]`, 1–64 ký tự)
+- `sub`: `web_<digits>_<random_hex>` (1–64 chars matching `[a-zA-Z0-9_.-]`)
 - `domain`: `FIRETELL_WORKSPACE_DOMAIN`
 - `call_flow_id`: `FIRETELL_CALL_FLOW_ID`
-- `exp`: thời điểm hết hạn theo `FIRETELL_JWT_EXPIRES_IN`
+- `exp`: Expiration timestamp derived from `FIRETELL_JWT_EXPIRES_IN`
 
 ## Scripts
 
-- `npm run dev`: Chạy Express dev server với `tsx watch` (`http://localhost:4000`)
-- `npm test`: Chạy unit tests kiểm tra chuẩn hóa số điện thoại VN và ký Client JWT
-- `npm run build`: Biên dịch TypeScript ra `dist/`
-- `npm start`: Chạy bản build `node dist/index.js`
+- `npm run dev`: Start Express dev server with `tsx watch` (`http://localhost:4000`)
+- `npm test`: Run unit tests for Vietnamese phone normalization and Client JWT signing
+- `npm run build`: Compile TypeScript to `dist/`
+- `npm start`: Run production build (`node dist/index.js`)
