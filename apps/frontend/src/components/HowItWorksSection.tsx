@@ -1,4 +1,4 @@
-import { ChevronDown, Code2, Cpu, KeyRound, PhoneForwarded } from "lucide-react";
+import { ChevronDown, Code2, MessageSquareText, Mic, Smartphone } from "lucide-react";
 import { useState } from "react";
 import type { CallPhase, ClientTokenResponse, DebugLogEntry, DecodedJwtClaims } from "../types/call";
 
@@ -15,24 +15,24 @@ interface HowItWorksSectionProps {
 const STEPS = [
   {
     step: "01",
-    icon: PhoneForwarded,
-    title: "Nhập số điện thoại (VN)",
+    icon: Smartphone,
+    title: "Nhập số điện thoại",
     description:
-      "Người dùng bấm “Gọi thử” và nhập số điện thoại Việt Nam (09x / +84) qua modal chuẩn hóa định dạng E.164.",
+      "Bấm nút “Gọi thử” và nhập số điện thoại Việt Nam của bạn (hoặc chọn nhanh số trải nghiệm có sẵn trên màn hình).",
   },
   {
     step: "02",
-    icon: KeyRound,
-    title: "Express Server ký Client JWT",
+    icon: Mic,
+    title: "Bật Micro trên trình duyệt",
     description:
-      "Backend Node.js Express dùng API Key Secret (sk-...) ký JWT thuật toán HS256 với aud: client-api và call_flow_id.",
+      "Cho phép trình duyệt truy cập Microphone để kết nối cuộc gọi trực tiếp trên web — không cần tải app hay gọi qua SIM.",
   },
   {
     step: "03",
-    icon: Cpu,
-    title: "WebRTC SDK gọi Voice AI",
+    icon: MessageSquareText,
+    title: "Trò chuyện cùng Voice AI",
     description:
-      "Frontend khởi tạo FiretellClient từ @firetell/firetell-client-sdk, thiết lập âm thanh 2 chiều & nhận phụ đề trực tiếp.",
+      "Đặt câu hỏi bằng tiếng Việt tự nhiên, xem phụ đề hội thoại theo thời gian thực và nhận tóm tắt AI ngay sau cuộc gọi.",
   },
 ];
 
@@ -49,20 +49,21 @@ export function HowItWorksSection({
 
   return (
     <section
+      id="how-it-works"
       aria-labelledby="how-it-works-heading"
       className="border-t border-[#e5e7eb] bg-[#f8f9fa] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         <div className="mb-10 max-w-2xl">
           <span className="mb-3 inline-flex items-center rounded-full border border-[#e5e7eb] bg-[#ffffff] px-3 py-1 text-[12px] font-medium text-[#374151]">
-            Kiến trúc hoạt động
+            Hướng dẫn trải nghiệm
           </span>
           <h2 id="how-it-works-heading" className="firetell-display-sm text-[#111111]">
-            Từ trình duyệt đến Voice AI trong 3 bước bảo mật
+            Bắt đầu cuộc gọi với AI chỉ trong 3 bước đơn giản
           </h2>
           <p className="mt-2.5 text-[15px] leading-relaxed text-[#374151]">
-            API Key Secret luôn được giữ an toàn trên Express backend. Trình duyệt chỉ nhận Client
-            JWT ngắn hạn để kết nối WebRTC qua <code>@firetell/firetell-client-sdk</code>.
+            Chỉ mất vài giây ngay tại gian hàng triển lãm hoặc trên trình duyệt cá nhân của bạn để
+            kiểm chứng khả năng phản hồi tự nhiên của Firetell Voice AI.
           </p>
         </div>
 
@@ -80,12 +81,26 @@ export function HowItWorksSection({
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="tabular-nums font-mono text-[12px] font-medium text-[#6b7280]">
-                      STEP {item.step}
+                      BƯỚC {item.step}
                     </span>
                   </div>
                   <h3 className="text-[17px] font-semibold text-[#111111]">{item.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#374151]">
-                    {item.description}
+                    {item.step === "02" ? (
+                      <>
+                        Có thể gọi trực tiếp trên trình duyệt (chỉ cần bật Micro) hoặc gọi trực tiếp
+                        từ điện thoại đến số{" "}
+                        <a
+                          href="tel:02473003845"
+                          className="tabular-nums font-semibold text-[#111111] underline decoration-[#d1d5db] underline-offset-2 hover:decoration-[#111111]"
+                        >
+                          02473003845
+                        </a>
+                        .
+                      </>
+                    ) : (
+                      item.description
+                    )}
                   </p>
                 </div>
               </article>
@@ -93,7 +108,7 @@ export function HowItWorksSection({
           })}
         </div>
 
-        {/* Layer 3 Progressive Disclosure: Developer Inspector */}
+        {/* Layer 3 Progressive Disclosure: Optional Technical Inspector for engineers at expo */}
         <div className="mt-10 overflow-hidden rounded-xl border border-[#e5e7eb] bg-[#ffffff]">
           <button
             type="button"
@@ -104,7 +119,7 @@ export function HowItWorksSection({
             <div className="flex items-center gap-2.5">
               <Code2 className="h-4 w-4 text-[#111111]" aria-hidden="true" />
               <span className="text-[14px] font-semibold text-[#111111]">
-                Developer Inspector (Client JWT Claims &amp; WebRTC Telemetry)
+                Dành cho kỹ sư: Xem thông số kết nối &amp; nhật ký SDK
               </span>
             </div>
             <ChevronDown
@@ -119,7 +134,7 @@ export function HowItWorksSection({
             <div className="grid gap-4 border-t border-[#e5e7eb] bg-[#f8f9fa] p-5 lg:grid-cols-2">
               <div className="space-y-2">
                 <h4 className="text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                  Session &amp; JWT Payload
+                  Session &amp; Client JWT Claims
                 </h4>
                 <pre
                   tabIndex={0}
@@ -134,7 +149,7 @@ export function HowItWorksSection({
                         sseState,
                         workspaceDomain: tokenInfo?.domain ?? null,
                         callTarget: tokenInfo?.callTarget ?? null,
-                        jwtClaims: jwtClaims ?? "Chưa có token — bấm Gọi thử để khởi tạo",
+                        jwtClaims: jwtClaims ?? "Chưa có phiên gọi — bấm Gọi thử để khởi tạo",
                       },
                       null,
                       2,
@@ -145,12 +160,12 @@ export function HowItWorksSection({
 
               <div className="space-y-2">
                 <h4 className="text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                  SDK Event Log
+                  Event Log
                 </h4>
                 <div className="h-56 overflow-y-auto rounded-lg border border-[#e5e7eb] bg-[#ffffff] p-3.5 font-mono text-[12px]">
                   {logs.length === 0 ? (
                     <p className="text-[#6b7280]">
-                      Chưa có sự kiện nào. Nhấn “Gọi thử” để theo dõi luồng JWT &amp; WebRTC.
+                      Chưa có sự kiện nào. Nhấn “Gọi thử” để bắt đầu ghi nhận luồng kết nối.
                     </p>
                   ) : (
                     <ul className="space-y-1.5">

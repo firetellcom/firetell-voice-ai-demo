@@ -16,7 +16,7 @@ Configure the environment variables in `.env`:
 | Variable | Required | Description |
 | :--- | :--- | :--- |
 | `PORT` | No | Express server port (default: `4000`) |
-| `FRONTEND_ORIGIN` | No | Comma-separated allowed CORS origins (default: `http://localhost:5173`) |
+| `FRONTEND_ORIGIN` | No | Comma-separated allowed CORS origins (default: `http://localhost:5273`) |
 | `FIRETELL_API_KEY_SID` | Yes | API Key SID (`sid-...`) from Firetell Console |
 | `FIRETELL_API_KEY_SECRET` | Yes | API Key Secret (`sk-...`) used to sign HS256 JWTs |
 | `FIRETELL_WORKSPACE_DOMAIN` | Yes | Full workspace domain (e.g. `yourcompany.firetell.app`) |

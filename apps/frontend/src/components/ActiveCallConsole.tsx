@@ -61,7 +61,7 @@ function getPhaseBadge(phase: CallPhase): {
   switch (phase) {
     case "active":
       return {
-        label: "Live · Đang trò chuyện",
+        label: "Đang trò chuyện",
         classes: "border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46]",
         dotColor: "bg-[#10b981]",
       };
@@ -73,7 +73,7 @@ function getPhaseBadge(phase: CallPhase): {
       };
     case "on_hold":
       return {
-        label: "Đang giữ máy",
+        label: "Đang tạm giữ",
         classes: "border-[#fde68a] bg-[#fffbeb] text-[#92400e]",
         dotColor: "bg-[#f59e0b]",
       };
@@ -81,7 +81,7 @@ function getPhaseBadge(phase: CallPhase): {
     case "initializing_sdk":
     case "connecting_call":
       return {
-        label: "Đang thiết lập kết nối",
+        label: "Đang kết nối",
         classes: "border-[#fde68a] bg-[#fffbeb] text-[#92400e]",
         dotColor: "bg-[#f59e0b]",
       };
@@ -93,7 +93,7 @@ function getPhaseBadge(phase: CallPhase): {
       };
     case "error":
       return {
-        label: "Lỗi kết nối",
+        label: "Không thể kết nối",
         classes: "border-[#fecaca] bg-[#fef2f2] text-[#991b1b]",
         dotColor: "bg-[#ef4444]",
       };
@@ -154,14 +154,14 @@ export function ActiveCallConsole({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[15px] font-semibold text-[#111111]">
-                  Firetell Voice AI
+                  Trợ lý AI Firetell
                 </span>
                 <span className="firetell-warm-pill py-0.5 text-[11px]">24/7 AI</span>
               </div>
               <p className="tabular-nums text-[12px] text-[#6b7280]">
                 {tokenInfo
-                  ? `Số của bạn: ${tokenInfo.callerDisplay} (${tokenInfo.callerNumber})`
-                  : "Đang chuẩn bị phiên gọi WebRTC..."}
+                  ? `Số của bạn: ${tokenInfo.callerDisplay}`
+                  : "Đang chuẩn bị cuộc gọi trên trình duyệt..."}
               </p>
             </div>
           </div>
@@ -199,7 +199,7 @@ export function ActiveCallConsole({
                   ) : (
                     <Loader2 className="h-4 w-4 animate-spin text-[#6b7280]" aria-hidden="true" />
                   )}
-                  <span>1. Gọi Express Server lấy Client JWT (`aud: client-api`)</span>
+                  <span>1. Xác thực phiên trải nghiệm an toàn</span>
                 </li>
                 <li className="flex items-center gap-2">
                   {sdkDone ? (
@@ -207,11 +207,11 @@ export function ActiveCallConsole({
                   ) : (
                     <span className="h-4 w-4 rounded-full border border-[#d1d5db]" aria-hidden="true" />
                   )}
-                  <span>2. Khởi tạo `FiretellClient` &amp; đồng bộ WebRTC ICE servers</span>
+                  <span>2. Kết nối kênh âm thanh chất lượng cao</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="h-4 w-4 rounded-full border border-[#d1d5db]" aria-hidden="true" />
-                  <span>3. Xin quyền Microphone &amp; kết nối Call Flow Voice AI</span>
+                  <span>3. Kích hoạt Micro &amp; kết nối tới Trợ lý AI</span>
                 </li>
               </ol>
             </div>
@@ -221,26 +221,19 @@ export function ActiveCallConsole({
           {phase === "error" && errorMessage && (
             <div
               role="alert"
-              className="space-y-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-[13px] text-[#991b1b]"
+              className="space-y-2 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-[13px] text-[#991b1b]"
             >
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ef4444]" aria-hidden="true" />
                 <div className="space-y-1">
-                  <p className="font-semibold">Không thể thực hiện cuộc gọi</p>
-                  <p className="text-[#7f1d1d]">{errorMessage}</p>
+                  <p className="font-semibold">Cuộc gọi chưa thể kết nối</p>
+                  <p className="text-[#7f1d1d]">
+                    {missingEnv.length > 0
+                      ? "Hệ thống demo hiện chưa được cấu hình thông số tổng đài. Vui lòng liên hệ nhân viên kỹ thuật tại gian hàng."
+                      : errorMessage}
+                  </p>
                 </div>
               </div>
-
-              {missingEnv.length > 0 && (
-                <div className="rounded-lg border border-[#fecaca] bg-[#ffffff] p-3 font-mono text-[12px] text-[#111111]">
-                  <p className="mb-1 font-sans text-[12px] font-semibold text-[#374151]">
-                    Cấu hình cần thiết trong <code>apps/server-api/.env</code>:
-                  </p>
-                  {missingEnv.map((envKey) => (
-                    <div key={envKey}>{envKey}=...</div>
-                  ))}
-                </div>
-              )}
             </div>
           )}
 
@@ -251,10 +244,10 @@ export function ActiveCallConsole({
                 <div className="mb-2 flex items-center justify-between text-[12px]">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
                     <Volume2 className="h-3.5 w-3.5 text-[#10b981]" aria-hidden="true" />
-                    Voice AI Output
+                    Giọng nói Trợ lý AI
                   </span>
                   <span className="text-[#6b7280]">
-                    {phase === "ringing" ? "Đang chờ..." : "Âm thanh đến"}
+                    {phase === "ringing" ? "Đang chờ..." : "Đang phát"}
                   </span>
                 </div>
                 <div className="flex h-9 items-center justify-center gap-1" aria-hidden="true">
@@ -279,10 +272,10 @@ export function ActiveCallConsole({
                     ) : (
                       <Mic className="h-3.5 w-3.5 text-[#111111]" aria-hidden="true" />
                     )}
-                    Microphone của bạn
+                    Giọng nói của bạn
                   </span>
                   <span className={isMuted ? "font-medium text-[#991b1b]" : "text-[#6b7280]"}>
-                    {isMuted ? "Đã tắt mic" : "Đang thu âm"}
+                    {isMuted ? "Đã tắt mic" : "Micro đang bật"}
                   </span>
                 </div>
                 <div className="flex h-9 items-center justify-center gap-1" aria-hidden="true">
@@ -369,7 +362,7 @@ export function ActiveCallConsole({
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#ef4444] px-4 text-[13px] font-semibold text-[#ffffff] transition hover:bg-[#dc2626] cursor-pointer"
                 >
                   <PhoneOff className="h-4 w-4" aria-hidden="true" />
-                  <span>{isConnecting ? "Hủy kết nối" : "Kết thúc"}</span>
+                  <span>{isConnecting ? "Hủy cuộc gọi" : "Kết thúc"}</span>
                 </button>
               </div>
 
@@ -377,7 +370,7 @@ export function ActiveCallConsole({
               {showKeypad && isLiveOrRinging && (
                 <div className="rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-3">
                   <p className="mb-2 text-[12px] font-medium text-[#6b7280]">
-                    Bàn phím DTMF (gửi phím bấm tới IVR / Voice AI)
+                    Bàn phím số (bấm phím tương tác với tổng đài AI)
                   </p>
                   <div className="grid grid-cols-3 gap-2">
                     {DTMF_KEYS.map((digit) => (
@@ -401,9 +394,9 @@ export function ActiveCallConsole({
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <h2 className="text-[13px] font-semibold text-[#111111]">
-                  Phụ đề hội thoại trực tiếp
+                  Nội dung cuộc trò chuyện
                 </h2>
-                <span className="text-[11px] text-[#6b7280]">Real-time Speech-to-Text</span>
+                <span className="text-[11px] text-[#6b7280]">Phụ đề trực tiếp</span>
               </div>
               <div
                 aria-live="polite"
@@ -435,7 +428,7 @@ export function ActiveCallConsole({
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#111111]">
                   <Sparkles className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
-                  <span>Tóm tắt cuộc gọi từ Voice AI</span>
+                  <span>Tóm tắt cuộc gọi từ AI</span>
                 </div>
                 {summary.sentiment && (
                   <span className="rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-0.5 text-[11px] font-semibold text-[#065f46]">
@@ -462,7 +455,7 @@ export function ActiveCallConsole({
                 onClick={onReset}
                 className="text-[13px] font-medium text-[#6b7280] hover:text-[#111111] cursor-pointer"
               >
-                ← Quay lại màn hình giới thiệu
+                ← Quay lại trang giới thiệu
               </button>
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" onClick={onChangeNumber} className="firetell-btn-secondary h-10">

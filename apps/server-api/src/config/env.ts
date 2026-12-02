@@ -33,7 +33,7 @@ export function loadConfig(): AppConfig {
 
   return {
     port: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 4000,
-    frontendOrigin: (process.env.FRONTEND_ORIGIN ?? "http://localhost:5173").trim(),
+    frontendOrigin: (process.env.FRONTEND_ORIGIN ?? "http://localhost:5273").trim(),
     apiKeySid: (process.env.FIRETELL_API_KEY_SID ?? "").trim(),
     apiKeySecret: (process.env.FIRETELL_API_KEY_SECRET ?? "").trim(),
     workspaceDomain: normalizeDomain(process.env.FIRETELL_WORKSPACE_DOMAIN ?? ""),

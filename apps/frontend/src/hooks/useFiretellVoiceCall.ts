@@ -215,7 +215,7 @@ export function useFiretellVoiceCall() {
       setPhase("requesting_token");
       setErrorMessage(null);
       setMissingEnv([]);
-      setStatusNote("Đang yêu cầu Client JWT từ Express Server...");
+      setStatusNote("Đang khởi tạo phiên gọi an toàn...");
       setDurationSeconds(0);
       setIsMuted(false);
       setIsOnHold(false);
@@ -246,7 +246,7 @@ export function useFiretellVoiceCall() {
         }
 
         setPhase("initializing_sdk");
-        setStatusNote("Đang khởi tạo Firetell Client SDK & kết nối workspace...");
+        setStatusNote("Đang kết nối tới hệ thống tổng đài AI...");
 
         const client = new FiretellClient(tokenPayload.token, tokenPayload.domain);
         clientRef.current = client;
@@ -271,7 +271,7 @@ export function useFiretellVoiceCall() {
 
         appendLog("info", `FiretellClient ready (session=${session.session_id})`);
         setPhase("connecting_call");
-        setStatusNote("Đang xin quyền Microphone và khởi tạo cuộc gọi WebRTC...");
+        setStatusNote("Đang kích hoạt Microphone và bắt đầu cuộc gọi...");
 
         const call = new Call(client, {
           to: tokenPayload.callTarget,
@@ -323,23 +323,23 @@ export function useFiretellVoiceCall() {
               case ECallState.INITIATED:
               case ECallState.TRYING:
                 setPhase("connecting_call");
-                setStatusNote("Đang kết nối tới tổng đài Voice AI...");
+                setStatusNote("Đang kết nối tới Trợ lý Voice AI...");
                 break;
               case ECallState.RINGING:
                 setPhase("ringing");
-                setStatusNote("Đang đổ chuông — chờ Voice AI bắt máy...");
+                setStatusNote("Đang đổ chuông — Trợ lý AI sắp nghe máy...");
                 break;
               case ECallState.ANSWERED:
               case ECallState.ACTIVE:
                 setIsOnHold(false);
                 setPhase("active");
-                setStatusNote("Cuộc gọi đang diễn ra trực tiếp với Voice AI");
+                setStatusNote("Đang trò chuyện trực tiếp cùng Trợ lý AI");
                 startTimerIfNeeded();
                 break;
               case ECallState.ONHOLD:
                 setIsOnHold(true);
                 setPhase("on_hold");
-                setStatusNote("Cuộc gọi đang tạm giữ (On Hold)");
+                setStatusNote("Cuộc gọi đang tạm giữ");
                 break;
               case ECallState.ENDED:
               case ECallState.CANCEL:

@@ -33,7 +33,6 @@ export function PhoneCallModal({
       setErrorText(null);
       setHasBlurred(false);
       dialog.showModal();
-      // Ensure autofocus works consistently across repeated modal opens
       window.requestAnimationFrame(() => {
         inputRef.current?.focus();
       });
@@ -135,10 +134,10 @@ export function PhoneCallModal({
         <div>
           <span className="firetell-warm-pill mb-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" aria-hidden="true" />
-            Demo cuộc gọi Voice AI
+            Trải nghiệm trực tiếp
           </span>
           <h1 id="phone-modal-title" className="text-[20px] font-semibold tracking-tight text-[#111111]">
-            Nhập số điện thoại Việt Nam
+            Bắt đầu cuộc gọi với Voice AI
           </h1>
         </div>
         <form method="dialog">
@@ -159,7 +158,7 @@ export function PhoneCallModal({
           </label>
           {/* Hint placed above input so autofill popovers never cover it */}
           <span id="vn-phone-hint" className="text-[13px] text-[#6b7280]">
-            Định dạng Việt Nam: <code>09xx xxx xxx</code> hoặc <code>+84 9xx xxx xxx</code>
+            Nhập số Việt Nam (VD: <code>0901 234 567</code> hoặc <code>+84 901 234 567</code>)
           </span>
 
           <div className="relative mt-0.5">
@@ -205,7 +204,9 @@ export function PhoneCallModal({
         </div>
 
         <div className="space-y-2">
-          <p className="text-[12px] font-medium text-[#6b7280]">Chọn nhanh số mẫu để thử:</p>
+          <p className="text-[12px] font-medium text-[#6b7280]">
+            Hoặc chọn nhanh số trải nghiệm:
+          </p>
           <div className="flex flex-wrap gap-2">
             {SAMPLE_NUMBERS.map((sample) => (
               <button
@@ -226,18 +227,18 @@ export function PhoneCallModal({
         <div className="flex items-start gap-2.5 rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] p-3 text-[13px] text-[#374151]">
           <Mic className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
           <p>
-            Trình duyệt sẽ yêu cầu quyền truy cập <strong>Microphone</strong> để kết nối âm thanh
-            WebRTC hai chiều với Firetell Voice AI.
+            Vui lòng bấm <strong>Cho phép (Allow)</strong> quyền <strong>Microphone</strong> khi
+            trình duyệt hiển thị thông báo để bắt đầu trò chuyện cùng Trợ lý AI.
           </p>
         </div>
 
         <div className="flex items-center justify-end gap-2.5 border-t border-[#e5e7eb] pt-4">
           <button type="button" onClick={onClose} className="firetell-btn-secondary h-11">
-            Hủy
+            Đóng
           </button>
           <button type="submit" disabled={isSubmitting} className="firetell-btn-primary h-11 px-5">
             <PhoneCall className="h-4 w-4" aria-hidden="true" />
-            <span>{isSubmitting ? "Đang kết nối..." : "Bắt đầu gọi"}</span>
+            <span>{isSubmitting ? "Đang kết nối..." : "Gọi ngay"}</span>
           </button>
         </div>
       </form>

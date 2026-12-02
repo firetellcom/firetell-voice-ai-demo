@@ -1,4 +1,4 @@
-import { CheckCircle2, PhoneCall, ShieldCheck, Sparkles, Waves } from "lucide-react";
+import { CheckCircle2, Globe, Phone, PhoneCall, PhoneForwarded, Waves } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ActiveCallConsole } from "./components/ActiveCallConsole";
 import { HowItWorksSection } from "./components/HowItWorksSection";
@@ -73,7 +73,7 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#ffffff] text-[#111111]">
-      {/* Hidden audio element bound to WebRTC remoteStream */}
+      {/* Hidden audio element bound to remote voice stream */}
       <audio ref={remoteAudioRef} autoPlay playsInline className="hidden" />
 
       <Navbar
@@ -91,33 +91,50 @@ export function App() {
             <div className="space-y-6 lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-[#f8f9fa] px-3 py-1 text-[13px] font-medium text-[#374151]">
                 <span className="h-2 w-2 rounded-full bg-[#ea580c]" aria-hidden="true" />
-                <span>Trải nghiệm Voice AI trực tiếp trên trình duyệt</span>
+                <span>Firetell Voice AI Demo</span>
               </div>
 
               <h1 className="firetell-display-xl text-[#111111]">
-                Gọi thử tổng đài Voice AI chỉ với một cú nhấp chuột
+                Trò chuyện trực tiếp cùng Tổng đài Voice AI
               </h1>
 
               <p className="max-w-xl text-[17px] leading-relaxed text-[#374151]">
-                Không cần cài đặt softphone hay ứng dụng riêng. Nhập số điện thoại Việt Nam của bạn,
-                hệ thống sẽ cấp <strong>Client JWT</strong> an toàn từ Express backend và kết nối
-                cuộc gọi WebRTC hai chiều với trợ lý Voice AI qua{" "}
-                <code>@firetell/firetell-client-sdk</code>.
+                Được xây dựng trên hạ tầng thoại của Firetell, trợ lý Voice AI cho phép bạn gọi
+                trực tiếp trên trình duyệt hoặc gọi trực tiếp đến số{" "}
+                <a
+                  href="tel:02473003845"
+                  className="tabular-nums font-semibold text-[#111111] underline decoration-[#d1d5db] underline-offset-4 transition hover:decoration-[#111111]"
+                >
+                  02473003845
+                </a>{" "}
+                — trò chuyện tiếng Việt tự nhiên như nhân viên tổng đài thực thụ, hoạt động 24/7.
               </p>
 
               {/* Key Capabilities List */}
               <ul className="space-y-2.5 text-[14px] text-[#374151]">
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
-                  <span>Âm thanh WebRTC độ trễ thấp trực tiếp từ Microphone trình duyệt</span>
+                  <span>Nghe – hiểu tiếng Việt tự nhiên, phản hồi mượt mà theo ngữ cảnh</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
-                  <span>Xác thực Client JWT (HS256) bảo vệ API Key ở tầng Node.js Express</span>
+                  <Globe className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
+                  <span>
+                    Có thể gọi trực tiếp trên trình duyệt hoặc gọi trực tiếp đến số{" "}
+                    <a
+                      href="tel:02473003845"
+                      className="tabular-nums font-semibold text-[#111111] underline decoration-[#d1d5db] underline-offset-2 hover:decoration-[#111111]"
+                    >
+                      02473003845
+                    </a>
+                  </span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Waves className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
-                  <span>Hiển thị sóng âm, bàn phím DTMF &amp; phụ đề hội thoại thời gian thực</span>
+                  <span>Hiển thị phụ đề trực tiếp và tóm tắt nội dung sau cuộc gọi</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <PhoneForwarded className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
+                  <span>Chuyển máy nhân viên theo ngữ cảnh</span>
                 </li>
               </ul>
 
@@ -130,25 +147,19 @@ export function App() {
                   className="firetell-btn-primary h-12 px-6 text-[15px]"
                 >
                   <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                  <span>{isCallBusy ? "Cuộc gọi đang hoạt động..." : "Gọi thử"}</span>
+                  <span>{isCallBusy ? "Cuộc gọi đang diễn ra..." : "Gọi thử trên trình duyệt"}</span>
                 </button>
 
-                <a
-                  href="https://firetell.com/docs/developers/getting-started/authentication"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="firetell-btn-secondary h-12"
-                >
-                  <Sparkles className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
-                  <span>Tài liệu Client Auth</span>
+                <a href="tel:02473003845" className="firetell-btn-secondary tabular-nums h-12">
+                  <Phone className="h-4 w-4 text-[#111111]" aria-hidden="true" />
+                  <span>Gọi 02473003845</span>
                 </a>
               </div>
 
               {health && !health.configured && (
                 <div className="rounded-xl border border-[#fde68a] bg-[#fffbeb] p-3.5 text-[13px] text-[#92400e]">
-                  <strong>Lưu ý cấu hình:</strong> Backend chưa có thông số Firetell trong{" "}
-                  <code>apps/server-api/.env</code> ({health.missingEnv.join(", ")}). Bạn vẫn có
-                  thể bấm <strong>Gọi thử</strong> để xem luồng modal &amp; API validation.
+                  <strong>Thông báo:</strong> Hệ thống demo đang chờ kết nối tổng đài. Bạn vẫn có
+                  thể bấm <strong>Gọi thử ngay</strong> để xem trước giao diện nhập số điện thoại.
                 </div>
               )}
             </div>
@@ -200,27 +211,39 @@ export function App() {
 
       <footer className="border-t border-[#e5e7eb] bg-[#101010] py-8 text-[13px] text-[#a1a1aa]">
         <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-8">
-          <p>
-            Firetell Voice AI Browser Demo · Powered by{" "}
-            <code className="text-[#ffffff]">@firetell/firetell-client-sdk</code> &amp; Node.js
-            Express
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <img
+              src="/logo/logo_web_dark.png"
+              alt="Firetell"
+              width={550}
+              height={196}
+              loading="lazy"
+              className="h-6 w-auto object-contain"
+            />
+            <span className="hidden text-[#52525b] sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <p>
+              Được xây dựng trên hạ tầng thoại của Firetell · Giải pháp Tổng đài AI &amp; Chăm sóc
+              Khách hàng Tự động
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="https://firetell.com"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#ffffff] underline-offset-4 hover:underline"
+            >
+              firetell.com →
+            </a>
             <a
               href="https://github.com/firetellcom/firetell-voice-ai-demo"
               target="_blank"
               rel="noreferrer"
               className="text-[#ffffff] underline-offset-4 hover:underline"
             >
-              GitHub Repository →
-            </a>
-            <a
-              href="https://firetell.com/docs/developers/getting-started/authentication"
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#ffffff] underline-offset-4 hover:underline"
-            >
-              Firetell Authentication Docs →
+              GitHub Demo →
             </a>
           </div>
         </div>

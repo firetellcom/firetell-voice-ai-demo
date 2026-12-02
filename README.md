@@ -69,7 +69,7 @@ Edit `apps/server-api/.env` with your Firetell credentials:
 
 ```env
 PORT=4000
-FRONTEND_ORIGIN=http://localhost:5173
+FRONTEND_ORIGIN=http://localhost:5273
 
 FIRETELL_API_KEY_SID=sid-your_api_key_sid
 FIRETELL_API_KEY_SECRET=sk-your_api_key_secret
@@ -85,7 +85,7 @@ FIRETELL_JWT_EXPIRES_IN=1h
 npm run dev
 ```
 
-- **Frontend (Vite)**: `http://localhost:5173`
+- **Frontend (Vite)**: `http://localhost:5273`
 - **Backend (Express)**: `http://localhost:4000` (Vite proxies `/api/*` to port `4000` in development)
 
 > WebRTC microphone access requires `localhost` or `HTTPS`.
@@ -100,7 +100,7 @@ npm run build
 ## Troubleshooting
 
 - **`MISSING_CONFIG` error**: Ensure `apps/server-api/.env` exists and placeholder values (`sid-your_api_key_sid`, `cf_your_call_flow_id`, etc.) have been replaced with real credentials.
-- **`NotAllowedError` / Microphone access denied**: Grant microphone permission in the browser and make sure you are accessing the app via `http://localhost:5173` or `HTTPS`.
+- **`NotAllowedError` / Microphone access denied**: Grant microphone permission in the browser and make sure you are accessing the app via `http://localhost:5273` or `HTTPS`.
 - **`404` when installing `@firetell/firetell-client-sdk`**: Make sure `apps/frontend/.npmrc` is present (`@firetell:registry=https://registry.npmjs.org`) so npm resolves `@firetell/*` from the public npm registry instead of any custom global registry override.
 
 ## License

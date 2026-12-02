@@ -34,7 +34,7 @@ export async function requestClientToken(phoneNumber: string): Promise<ClientTok
     });
   } catch {
     throw new ApiRequestError(
-      "Không thể kết nối tới Express Server. Hãy kiểm tra server backend đang chạy ở cổng 4000.",
+      "Không thể kết nối tới hệ thống tổng đài. Vui lòng kiểm tra kết nối mạng hoặc thử lại sau giây lát.",
       "NETWORK_ERROR",
     );
   }

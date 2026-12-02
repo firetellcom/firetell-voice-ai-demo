@@ -7,7 +7,7 @@ import { createClientJwt } from "../src/services/jwtService.js";
 test("signs HS256 Client JWT with required Firetell claims", () => {
   const config: AppConfig = {
     port: 4000,
-    frontendOrigin: "http://localhost:5173",
+    frontendOrigin: "http://localhost:5273",
     apiKeySid: "sid-test123",
     apiKeySecret: "sk-test-secret-key",
     workspaceDomain: "demo.firetell.app",
