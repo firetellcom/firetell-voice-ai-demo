@@ -1,0 +1,17 @@
+{
+  "name": "firetell-voice-ai-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser Voice AI Call Demo with Node.js Express Client JWT backend and Vite + TypeScript + Tailwind frontend",
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm --prefix apps/server-api run dev\" \"npm --prefix apps/frontend run dev\"",
+    "dev:api": "npm --prefix apps/server-api run dev",
+    "dev:web": "npm --prefix apps/frontend run dev",
+    "build": "npm --prefix apps/server-api run build && npm --prefix apps/frontend run build",
+    "test": "npm --prefix apps/server-api test",
+    "install:all": "npm --prefix apps/server-api install && npm --prefix apps/frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
