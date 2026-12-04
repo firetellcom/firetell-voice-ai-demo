@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Vite serves the app on `http://localhost:5273` and proxies `/api/*` requests to `http://localhost:4000` (configured in [vite.config.ts](./vite.config.ts)).
+Vite serves the app on `http://localhost:5273` and proxies `/api/*` requests to `http://localhost:4601` (configured in [vite.config.ts](./vite.config.ts)).
 
 ## Environment Variables
 

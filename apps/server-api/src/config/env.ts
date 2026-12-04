@@ -29,10 +29,10 @@ function normalizeDomain(rawDomain: string): string {
 }
 
 export function loadConfig(): AppConfig {
-  const parsedPort = Number(process.env.PORT ?? "4000");
+  const parsedPort = Number(process.env.PORT ?? "4601");
 
   return {
-    port: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 4000,
+    port: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 4601,
     frontendOrigin: (process.env.FRONTEND_ORIGIN ?? "http://localhost:5273").trim(),
     apiKeySid: (process.env.FIRETELL_API_KEY_SID ?? "").trim(),
     apiKeySecret: (process.env.FIRETELL_API_KEY_SECRET ?? "").trim(),

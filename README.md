@@ -68,7 +68,7 @@ cp apps/server-api/.env.example apps/server-api/.env
 Edit `apps/server-api/.env` with your Firetell credentials:
 
 ```env
-PORT=4000
+PORT=4601
 FRONTEND_ORIGIN=http://localhost:5273
 
 FIRETELL_API_KEY_SID=sid-your_api_key_sid
@@ -86,7 +86,7 @@ npm run dev
 ```
 
 - **Frontend (Vite)**: `http://localhost:5273`
-- **Backend (Express)**: `http://localhost:4000` (Vite proxies `/api/*` to port `4000` in development)
+- **Backend (Express)**: `http://localhost:4601` (Vite proxies `/api/*` to port `4601` in development)
 
 > WebRTC microphone access requires `localhost` or `HTTPS`.
 
@@ -103,6 +103,10 @@ npm run build
 - **`NotAllowedError` / Microphone access denied**: Grant microphone permission in the browser and make sure you are accessing the app via `http://localhost:5273` or `HTTPS`.
 - **`404` when installing `@firetell/firetell-client-sdk`**: Make sure `apps/frontend/.npmrc` is present (`@firetell:registry=https://registry.npmjs.org`) so npm resolves `@firetell/*` from the public npm registry instead of any custom global registry override.
 
+## Contributing
+
+Contributions are welcome! Bug reports, documentation fixes, and pull requests all help. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
 ## License
 
-MIT
+[MIT](LICENSE) © Firetell LLC

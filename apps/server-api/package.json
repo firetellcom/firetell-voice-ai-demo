@@ -2,6 +2,8 @@
   "name": "@firetell-demo/server-api",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Firetell LLC",
   "type": "module",
   "description": "Express backend issuing HS256 Client JWT tokens for Firetell WebRTC Voice AI browser demo",
   "scripts": {

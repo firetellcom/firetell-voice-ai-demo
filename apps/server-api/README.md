@@ -15,7 +15,7 @@ Configure the environment variables in `.env`:
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
-| `PORT` | No | Express server port (default: `4000`) |
+| `PORT` | No | Express server port (default: `4601`) |
 | `FRONTEND_ORIGIN` | No | Comma-separated allowed CORS origins (default: `http://localhost:5273`) |
 | `FIRETELL_API_KEY_SID` | Yes | API Key SID (`sid-...`) from Firetell Console |
 | `FIRETELL_API_KEY_SECRET` | Yes | API Key Secret (`sk-...`) used to sign HS256 JWTs |
@@ -63,7 +63,7 @@ Validates a Vietnamese phone number, normalizes it to E.164, and returns a signe
 
 ## Scripts
 
-- `npm run dev`: Start Express dev server with `tsx watch` (`http://localhost:4000`)
+- `npm run dev`: Start Express dev server with `tsx watch` (`http://localhost:4601`)
 - `npm test`: Run unit tests for Vietnamese phone normalization and Client JWT signing
 - `npm run build`: Compile TypeScript to `dist/`
 - `npm start`: Run production build (`node dist/index.js`)

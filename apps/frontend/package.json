@@ -2,6 +2,8 @@
   "name": "@firetell-demo/frontend",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Firetell LLC",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5273",

@@ -2,6 +2,8 @@
   "name": "firetell-voice-ai-demo",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Firetell LLC",
   "description": "Browser Voice AI Call Demo with Node.js Express Client JWT backend and Vite + TypeScript + Tailwind frontend",
   "scripts": {
     "dev": "concurrently -n api,web -c cyan,green \"npm --prefix apps/server-api run dev\" \"npm --prefix apps/frontend run dev\"",
