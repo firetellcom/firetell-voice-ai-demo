@@ -37,15 +37,21 @@ export function Navbar({ health, healthError, onStartDemoClick, isCallBusy }: Na
               alt="Firetell"
               width={550}
               height={196}
-              className="h-8 w-auto object-contain"
+              className="h-7 w-auto object-contain sm:h-8"
             />
           </a>
-          <span className="hidden rounded-full border border-[#e5e7eb] bg-[#f8f9fa] px-2.5 py-0.5 text-[12px] font-medium text-[#6b7280] sm:inline-flex">
+          <span className="hidden border-l border-[#e5e7eb] pl-3 text-[13px] font-medium text-[#6b7280] sm:inline">
             Trải nghiệm Voice AI
           </span>
         </div>
 
         <div className="flex items-center gap-3">
+          <span
+            className={`h-2.5 w-2.5 rounded-full md:hidden ${dotColor}`}
+            role="img"
+            aria-label={statusLabel}
+            title={statusLabel}
+          />
           <div
             className="hidden h-8 items-center gap-2 rounded-full border border-[#e5e7eb] bg-[#f8f9fa] px-3 text-[13px] font-medium text-[#111111] md:inline-flex"
             title="Trạng thái tổng đài Firetell Voice AI"
@@ -72,7 +78,7 @@ export function Navbar({ health, healthError, onStartDemoClick, isCallBusy }: Na
             type="button"
             onClick={onStartDemoClick}
             disabled={isCallBusy}
-            className="firetell-btn-primary h-9 px-4 text-[13px]"
+            className="firetell-btn-primary h-10 px-4 text-[14px] sm:h-9 sm:text-[13px]"
           >
             <PhoneCall className="h-4 w-4" aria-hidden="true" />
             <span>Gọi thử</span>

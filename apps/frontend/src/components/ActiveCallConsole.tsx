@@ -143,342 +143,336 @@ export function ActiveCallConsole({
     phase === "ended";
 
   return (
-    <div className="firetell-dot-canvas rounded-2xl border border-[#e5e7eb] p-4 sm:p-6">
-      <div className="overflow-hidden rounded-xl border border-[#e5e7eb] bg-[#ffffff] shadow-sm">
-        {/* Top Call Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] px-4 py-3.5 sm:px-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fed7aa] text-[13px] font-semibold text-[#111111]">
-              AI
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[15px] font-semibold text-[#111111]">
-                  Trợ lý AI Firetell
-                </span>
-                <span className="firetell-warm-pill py-0.5 text-[11px]">24/7 AI</span>
-              </div>
-              <p className="tabular-nums text-[12px] text-[#6b7280]">
-                {tokenInfo
-                  ? `Số của bạn: ${tokenInfo.callerDisplay}`
-                  : "Đang chuẩn bị cuộc gọi trên trình duyệt..."}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold ${badge.classes}`}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${badge.dotColor}`} aria-hidden="true" />
-              <span>{badge.label}</span>
-            </span>
-
-            {(phase === "active" || phase === "on_hold" || phase === "ended") && (
-              <span className="tabular-nums rounded-full border border-[#e5e7eb] bg-[#f8f9fa] px-2.5 py-1 font-mono text-[12px] font-semibold text-[#111111]">
-                {formatDuration(durationSeconds)}
-              </span>
-            )}
+    <div className="overflow-hidden rounded-xl border border-[#e5e7eb] bg-[#ffffff] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.08)]">
+      {/* Top Call Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] px-5 py-4">
+        <div className="flex items-center gap-3">
+          <div>
+            <p className="text-[15px] font-semibold text-[#111111]">Trợ lý AI Firetell</p>
+            <p className="tabular-nums text-[12px] text-[#6b7280]">
+              {tokenInfo
+                ? `Số của bạn: ${tokenInfo.callerDisplay}`
+                : "Đang chuẩn bị cuộc gọi trên trình duyệt..."}
+            </p>
           </div>
         </div>
 
-        {/* Body */}
-        <div className="space-y-4 p-4 sm:p-5">
-          {/* Connection Setup Steps */}
-          {isConnecting && (
-            <div className="space-y-3 rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-4">
-              <div className="flex items-center gap-2 text-[14px] font-semibold text-[#111111]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#111111]" aria-hidden="true" />
-                <span>{statusNote}</span>
-              </div>
+        <div className="flex items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold ${badge.classes}`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${badge.dotColor}`} aria-hidden="true" />
+            <span>{badge.label}</span>
+          </span>
 
-              <ol className="space-y-2 text-[13px] text-[#374151]">
-                <li className="flex items-center gap-2">
-                  {tokenDone ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#10b981]" aria-hidden="true" />
-                  ) : (
-                    <Loader2 className="h-4 w-4 animate-spin text-[#6b7280]" aria-hidden="true" />
-                  )}
-                  <span>1. Xác thực phiên trải nghiệm an toàn</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  {sdkDone ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#10b981]" aria-hidden="true" />
-                  ) : (
-                    <span className="h-4 w-4 rounded-full border border-[#d1d5db]" aria-hidden="true" />
-                  )}
-                  <span>2. Kết nối kênh âm thanh chất lượng cao</span>
-                </li>
-                <li className="flex items-center gap-2">
+          {(phase === "active" || phase === "on_hold" || phase === "ended") && (
+            <span className="tabular-nums rounded-full border border-[#e5e7eb] bg-[#f8f9fa] px-2.5 py-1 font-mono text-[12px] font-semibold text-[#111111]">
+              {formatDuration(durationSeconds)}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="space-y-4 p-4 sm:p-5">
+        {/* Connection Setup Steps */}
+        {isConnecting && (
+          <div className="space-y-3 rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-4">
+            <div className="flex items-center gap-2 text-[14px] font-semibold text-[#111111]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#111111]" aria-hidden="true" />
+              <span>{statusNote}</span>
+            </div>
+
+            <ol className="space-y-2 text-[13px] text-[#374151]">
+              <li className="flex items-center gap-2">
+                {tokenDone ? (
+                  <CheckCircle2 className="h-4 w-4 text-[#10b981]" aria-hidden="true" />
+                ) : (
+                  <Loader2 className="h-4 w-4 animate-spin text-[#6b7280]" aria-hidden="true" />
+                )}
+                <span>1. Xác thực phiên trải nghiệm an toàn</span>
+              </li>
+              <li className="flex items-center gap-2">
+                {sdkDone ? (
+                  <CheckCircle2 className="h-4 w-4 text-[#10b981]" aria-hidden="true" />
+                ) : (
                   <span className="h-4 w-4 rounded-full border border-[#d1d5db]" aria-hidden="true" />
-                  <span>3. Kích hoạt Micro &amp; kết nối tới Trợ lý AI</span>
-                </li>
-              </ol>
-            </div>
-          )}
+                )}
+                <span>2. Kết nối kênh âm thanh chất lượng cao</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="h-4 w-4 rounded-full border border-[#d1d5db]" aria-hidden="true" />
+                <span>3. Kích hoạt Micro &amp; kết nối tới Trợ lý AI</span>
+              </li>
+            </ol>
+          </div>
+        )}
 
-          {/* Error Display */}
-          {phase === "error" && errorMessage && (
-            <div
-              role="alert"
-              className="space-y-2 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-[13px] text-[#991b1b]"
-            >
-              <div className="flex items-start gap-2.5">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ef4444]" aria-hidden="true" />
-                <div className="space-y-1">
-                  <p className="font-semibold">Cuộc gọi chưa thể kết nối</p>
-                  <p className="text-[#7f1d1d]">
-                    {missingEnv.length > 0
-                      ? "Hệ thống demo hiện chưa được cấu hình thông số tổng đài. Vui lòng liên hệ nhân viên kỹ thuật tại gian hàng."
-                      : errorMessage}
-                  </p>
-                </div>
+        {/* Error Display */}
+        {phase === "error" && errorMessage && (
+          <div
+            role="alert"
+            className="space-y-2 rounded-xl border border-[#fecaca] bg-[#fef2f2] p-4 text-[13px] text-[#991b1b]"
+          >
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ef4444]" aria-hidden="true" />
+              <div className="space-y-1">
+                <p className="font-semibold">Cuộc gọi chưa thể kết nối</p>
+                <p className="text-[#7f1d1d]">
+                  {missingEnv.length > 0
+                    ? "Hệ thống demo hiện chưa được cấu hình thông số tổng đài. Vui lòng liên hệ nhân viên kỹ thuật tại gian hàng."
+                    : errorMessage}
+                </p>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* Live / Ringing Audio Visualizer */}
-          {isLiveOrRinging && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] p-3">
-                <div className="mb-2 flex items-center justify-between text-[12px]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
-                    <Volume2 className="h-3.5 w-3.5 text-[#10b981]" aria-hidden="true" />
-                    Giọng nói Trợ lý AI
-                  </span>
-                  <span className="text-[#6b7280]">
-                    {phase === "ringing" ? "Đang chờ..." : "Đang phát"}
-                  </span>
-                </div>
-                <div className="flex h-9 items-center justify-center gap-1" aria-hidden="true">
-                  {BAR_FACTORS.map((factor, idx) => {
-                    const level = Math.max(0.16, audioLevels.remote * factor);
-                    return (
-                      <span
-                        key={idx}
-                        className="w-1.5 rounded-full bg-[#111111] transition-all duration-75"
-                        style={{ height: `${Math.round(level * 30)}px` }}
-                      />
-                    );
-                  })}
-                </div>
+        {/* Live / Ringing Audio Visualizer */}
+        {isLiveOrRinging && (
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] p-3">
+              <div className="mb-2 flex flex-col gap-0.5 text-[12px] sm:flex-row sm:items-center sm:justify-between">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
+                  <Volume2 className="h-3.5 w-3.5 text-[#10b981]" aria-hidden="true" />
+                  Giọng nói Trợ lý AI
+                </span>
+                <span className="text-[#6b7280]">
+                  {phase === "ringing" ? "Đang chờ..." : "Đang phát"}
+                </span>
               </div>
-
-              <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] p-3">
-                <div className="mb-2 flex items-center justify-between text-[12px]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
-                    {isMuted ? (
-                      <MicOff className="h-3.5 w-3.5 text-[#ef4444]" aria-hidden="true" />
-                    ) : (
-                      <Mic className="h-3.5 w-3.5 text-[#111111]" aria-hidden="true" />
-                    )}
-                    Giọng nói của bạn
-                  </span>
-                  <span className={isMuted ? "font-medium text-[#991b1b]" : "text-[#6b7280]"}>
-                    {isMuted ? "Đã tắt mic" : "Micro đang bật"}
-                  </span>
-                </div>
-                <div className="flex h-9 items-center justify-center gap-1" aria-hidden="true">
-                  {BAR_FACTORS.map((factor, idx) => {
-                    const activeLevel = isMuted ? 0.12 : Math.max(0.16, audioLevels.local * factor);
-                    return (
-                      <span
-                        key={idx}
-                        className={`w-1.5 rounded-full transition-all duration-75 ${
-                          isMuted ? "bg-[#d1d5db]" : "bg-[#10b981]"
-                        }`}
-                        style={{ height: `${Math.round(activeLevel * 30)}px` }}
-                      />
-                    );
-                  })}
-                </div>
+              <div className="flex h-9 items-center justify-center gap-1" aria-hidden="true">
+                {BAR_FACTORS.map((factor, idx) => {
+                  const level = Math.max(0.16, audioLevels.remote * factor);
+                  return (
+                    <span
+                      key={idx}
+                      className="w-1.5 rounded-full bg-[#111111] transition-all duration-75"
+                      style={{ height: `${Math.round(level * 30)}px` }}
+                    />
+                  );
+                })}
               </div>
             </div>
-          )}
 
-          {/* Call Controls Bar */}
-          {(isConnecting || isLiveOrRinging) && (
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={onToggleMute}
-                    disabled={!isLiveOrRinging}
-                    aria-pressed={isMuted}
-                    className={`inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-[13px] font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
-                      isMuted
-                        ? "border-[#111111] bg-[#111111] text-[#ffffff]"
-                        : "border-[#e5e7eb] bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e7eb]"
-                    }`}
-                  >
-                    {isMuted ? (
-                      <MicOff className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Mic className="h-4 w-4" aria-hidden="true" />
-                    )}
-                    <span>{isMuted ? "Bật mic" : "Tắt mic"}</span>
-                  </button>
+            <div className="rounded-lg border border-[#e5e7eb] bg-[#f8f9fa] p-3">
+              <div className="mb-2 flex flex-col gap-0.5 text-[12px] sm:flex-row sm:items-center sm:justify-between">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
+                  {isMuted ? (
+                    <MicOff className="h-3.5 w-3.5 text-[#ef4444]" aria-hidden="true" />
+                  ) : (
+                    <Mic className="h-3.5 w-3.5 text-[#111111]" aria-hidden="true" />
+                  )}
+                  Giọng nói của bạn
+                </span>
+                <span className={isMuted ? "font-medium text-[#991b1b]" : "text-[#6b7280]"}>
+                  {isMuted ? "Đã tắt mic" : "Micro đang bật"}
+                </span>
+              </div>
+              <div className="flex h-9 items-center justify-center gap-1" aria-hidden="true">
+                {BAR_FACTORS.map((factor, idx) => {
+                  const activeLevel = isMuted ? 0.12 : Math.max(0.16, audioLevels.local * factor);
+                  return (
+                    <span
+                      key={idx}
+                      className={`w-1.5 rounded-full transition-all duration-75 ${
+                        isMuted ? "bg-[#d1d5db]" : "bg-[#10b981]"
+                      }`}
+                      style={{ height: `${Math.round(activeLevel * 30)}px` }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
-                  <button
-                    type="button"
-                    onClick={onToggleHold}
-                    disabled={phase !== "active" && phase !== "on_hold"}
-                    aria-pressed={isOnHold}
-                    className={`inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-[13px] font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
-                      isOnHold
-                        ? "border-[#fde68a] bg-[#fffbeb] text-[#92400e]"
-                        : "border-[#e5e7eb] bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e7eb]"
-                    }`}
-                  >
-                    {isOnHold ? (
-                      <Play className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Pause className="h-4 w-4" aria-hidden="true" />
-                    )}
-                    <span>{isOnHold ? "Tiếp tục" : "Giữ máy"}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowKeypad((prev) => !prev)}
-                    disabled={!isLiveOrRinging}
-                    aria-expanded={showKeypad}
-                    className={`inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-[13px] font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
-                      showKeypad
-                        ? "border-[#111111] bg-[#111111] text-[#ffffff]"
-                        : "border-[#e5e7eb] bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e7eb]"
-                    }`}
-                  >
-                    <Grid className="h-4 w-4" aria-hidden="true" />
-                    <span>Bàn phím</span>
-                  </button>
-                </div>
-
-                {/* Single Red Action: End Call */}
+        {/* Call Controls Bar */}
+        {(isConnecting || isLiveOrRinging) && (
+          <div className="space-y-3">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
                 <button
                   type="button"
-                  onClick={onHangup}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#ef4444] px-4 text-[13px] font-semibold text-[#ffffff] transition hover:bg-[#dc2626] cursor-pointer"
+                  onClick={onToggleMute}
+                  disabled={!isLiveOrRinging}
+                  aria-pressed={isMuted}
+                  className={`flex h-16 flex-col items-center justify-center gap-1 rounded-lg border px-2 text-[12px] font-semibold sm:inline-flex sm:h-10 sm:flex-row sm:gap-2 sm:px-3.5 sm:text-[13px] transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                    isMuted
+                      ? "border-[#111111] bg-[#111111] text-[#ffffff]"
+                      : "border-[#e5e7eb] bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e7eb]"
+                  }`}
                 >
-                  <PhoneOff className="h-4 w-4" aria-hidden="true" />
-                  <span>{isConnecting ? "Hủy cuộc gọi" : "Kết thúc"}</span>
+                  {isMuted ? (
+                    <MicOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Mic className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>{isMuted ? "Bật mic" : "Tắt mic"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onToggleHold}
+                  disabled={phase !== "active" && phase !== "on_hold"}
+                  aria-pressed={isOnHold}
+                  className={`flex h-16 flex-col items-center justify-center gap-1 rounded-lg border px-2 text-[12px] font-semibold sm:inline-flex sm:h-10 sm:flex-row sm:gap-2 sm:px-3.5 sm:text-[13px] transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                    isOnHold
+                      ? "border-[#fde68a] bg-[#fffbeb] text-[#92400e]"
+                      : "border-[#e5e7eb] bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e7eb]"
+                  }`}
+                >
+                  {isOnHold ? (
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>{isOnHold ? "Tiếp tục" : "Giữ máy"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowKeypad((prev) => !prev)}
+                  disabled={!isLiveOrRinging}
+                  aria-expanded={showKeypad}
+                  className={`flex h-16 flex-col items-center justify-center gap-1 rounded-lg border px-2 text-[12px] font-semibold sm:inline-flex sm:h-10 sm:flex-row sm:gap-2 sm:px-3.5 sm:text-[13px] transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                    showKeypad
+                      ? "border-[#111111] bg-[#111111] text-[#ffffff]"
+                      : "border-[#e5e7eb] bg-[#f5f5f5] text-[#111111] hover:bg-[#e5e7eb]"
+                  }`}
+                >
+                  <Grid className="h-4 w-4" aria-hidden="true" />
+                  <span>Bàn phím</span>
                 </button>
               </div>
 
-              {/* Optional DTMF Keypad */}
-              {showKeypad && isLiveOrRinging && (
-                <div className="rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-3">
-                  <p className="mb-2 text-[12px] font-medium text-[#6b7280]">
-                    Bàn phím số (bấm phím tương tác với tổng đài AI)
-                  </p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {DTMF_KEYS.map((digit) => (
-                      <button
-                        key={digit}
-                        type="button"
-                        onClick={() => onSendDtmf(digit)}
-                        className="tabular-nums h-10 rounded-lg border border-[#e5e7eb] bg-[#ffffff] text-[14px] font-semibold text-[#111111] transition hover:border-[#111111] hover:bg-[#f5f5f5] cursor-pointer"
-                      >
-                        {digit}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Live Transcription Feed */}
-          {transcripts.length > 0 && (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h2 className="text-[13px] font-semibold text-[#111111]">
-                  Nội dung cuộc trò chuyện
-                </h2>
-                <span className="text-[11px] text-[#6b7280]">Phụ đề trực tiếp</span>
-              </div>
-              <div
-                aria-live="polite"
-                className="max-h-52 space-y-2 overflow-y-auto rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-3"
-              >
-                {transcripts.map((entry) => (
-                  <div
-                    key={entry.id}
-                    className="rounded-lg border border-[#e5e7eb] bg-[#ffffff] px-3 py-2 text-[13px]"
-                  >
-                    <div className="mb-0.5 flex items-center justify-between">
-                      <span className="font-semibold text-[#111111]">{entry.speaker}</span>
-                      <span className="tabular-nums font-mono text-[11px] text-[#6b7280]">
-                        {entry.timestamp}
-                      </span>
-                    </div>
-                    <p className={entry.isFinal ? "text-[#374151]" : "italic text-[#6b7280]"}>
-                      {entry.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* AI Copilot Post-Call Summary */}
-          {summary && (
-            <div className="rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-4">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#111111]">
-                  <Sparkles className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
-                  <span>Tóm tắt cuộc gọi từ AI</span>
-                </div>
-                {summary.sentiment && (
-                  <span className="rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-0.5 text-[11px] font-semibold text-[#065f46]">
-                    {summary.sentiment}
-                  </span>
-                )}
-              </div>
-              {summary.summary && <p className="text-[13px] text-[#374151]">{summary.summary}</p>}
-              {summary.actionItems && summary.actionItems.length > 0 && (
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] text-[#374151]">
-                  {summary.actionItems.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-
-          {/* Post-call / Error Action Footer */}
-          {isFinished && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e7eb] pt-4">
+              {/* Single Red Action: End Call */}
               <button
                 type="button"
-                onClick={onReset}
-                className="text-[13px] font-medium text-[#6b7280] hover:text-[#111111] cursor-pointer"
+                onClick={onHangup}
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#ef4444] px-4 text-[15px] font-semibold sm:h-10 sm:w-auto sm:text-[13px] text-[#ffffff] transition hover:bg-[#dc2626] cursor-pointer"
               >
-                ← Quay lại trang giới thiệu
+                <PhoneOff className="h-4 w-4" aria-hidden="true" />
+                <span>{isConnecting ? "Hủy cuộc gọi" : "Kết thúc"}</span>
               </button>
-              <div className="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={onChangeNumber} className="firetell-btn-secondary h-10">
-                  Đổi số điện thoại
-                </button>
-                {tokenInfo && (
-                  <button
-                    type="button"
-                    onClick={onRetrySameNumber}
-                    className="firetell-btn-primary h-10"
-                  >
-                    {phase === "error" ? (
-                      <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                    )}
-                    <span>{phase === "error" ? "Thử lại" : "Gọi lại"}</span>
-                  </button>
-                )}
-              </div>
             </div>
-          )}
-        </div>
+
+            {/* Optional DTMF Keypad */}
+            {showKeypad && isLiveOrRinging && (
+              <div className="rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-3">
+                <p className="mb-2 text-[12px] font-medium text-[#6b7280]">
+                  Bàn phím số (bấm phím tương tác với tổng đài AI)
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {DTMF_KEYS.map((digit) => (
+                    <button
+                      key={digit}
+                      type="button"
+                      onClick={() => onSendDtmf(digit)}
+                      className="tabular-nums h-12 rounded-lg border border-[#e5e7eb] bg-[#ffffff] text-[18px] sm:h-10 sm:text-[14px] font-semibold text-[#111111] transition hover:border-[#111111] hover:bg-[#f5f5f5] cursor-pointer"
+                    >
+                      {digit}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Live Transcription Feed */}
+        {transcripts.length > 0 && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-[13px] font-semibold text-[#111111]">
+                Nội dung cuộc trò chuyện
+              </h2>
+              <span className="text-[11px] text-[#6b7280]">Phụ đề trực tiếp</span>
+            </div>
+            <div
+              aria-live="polite"
+              className="max-h-64 space-y-2 sm:max-h-52 overflow-y-auto rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-3"
+            >
+              {transcripts.map((entry) => (
+                <div
+                  key={entry.id}
+                  className="rounded-lg border border-[#e5e7eb] bg-[#ffffff] px-3 py-2 text-[13px]"
+                >
+                  <div className="mb-0.5 flex items-center justify-between">
+                    <span className="font-semibold text-[#111111]">{entry.speaker}</span>
+                    <span className="tabular-nums font-mono text-[11px] text-[#6b7280]">
+                      {entry.timestamp}
+                    </span>
+                  </div>
+                  <p className={entry.isFinal ? "text-[#374151]" : "italic text-[#6b7280]"}>
+                    {entry.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* AI Copilot Post-Call Summary */}
+        {summary && (
+          <div className="rounded-xl border border-[#e5e7eb] bg-[#f8f9fa] p-4">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#111111]">
+                <Sparkles className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+                <span>Tóm tắt cuộc gọi từ AI</span>
+              </div>
+              {summary.sentiment && (
+                <span className="rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-0.5 text-[11px] font-semibold text-[#065f46]">
+                  {summary.sentiment}
+                </span>
+              )}
+            </div>
+            {summary.summary && <p className="text-[13px] text-[#374151]">{summary.summary}</p>}
+            {summary.actionItems && summary.actionItems.length > 0 && (
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] text-[#374151]">
+                {summary.actionItems.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {/* Post-call / Error Action Footer */}
+        {isFinished && (
+          <div className="flex flex-col-reverse gap-3 border-t border-[#e5e7eb] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <button
+              type="button"
+              onClick={onReset}
+              className="py-2 text-[13px] font-medium text-[#6b7280] hover:text-[#111111] cursor-pointer"
+            >
+              ← Quay lại trang giới thiệu
+            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onChangeNumber}
+                className="firetell-btn-secondary h-12 flex-1 sm:h-10 sm:flex-none"
+              >
+                Đổi số điện thoại
+              </button>
+              {tokenInfo && (
+                <button
+                  type="button"
+                  onClick={onRetrySameNumber}
+                  className="firetell-btn-primary h-12 flex-1 sm:h-10 sm:flex-none"
+                >
+                  {phase === "error" ? (
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>{phase === "error" ? "Thử lại" : "Gọi lại"}</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

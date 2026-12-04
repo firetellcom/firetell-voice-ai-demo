@@ -8,9 +8,10 @@ export default defineConfig({
     port: 5273,
     proxy: {
       "/api": {
-        target: "http://localhost:4000",
+        target: "http://localhost:4601",
         changeOrigin: true,
       },
     },
+    allowedHosts: ['voice-ai-demo-vi.firetell.com'],
   },
 });

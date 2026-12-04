@@ -51,13 +51,11 @@ export function HowItWorksSection({
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="border-t border-[#e5e7eb] bg-[#f8f9fa] py-16 sm:py-20"
+      className="border-t border-[#e5e7eb] bg-[#f8f9fa] py-12 sm:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
-        <div className="mb-10 max-w-2xl">
-          <span className="mb-3 inline-flex items-center rounded-full border border-[#e5e7eb] bg-[#ffffff] px-3 py-1 text-[12px] font-medium text-[#374151]">
-            Hướng dẫn trải nghiệm
-          </span>
+        <div className="mb-8 max-w-2xl sm:mb-10">
+          <p className="mb-2 text-[13px] font-medium text-[#6b7280]">Hướng dẫn trải nghiệm</p>
           <h2 id="how-it-works-heading" className="firetell-display-sm text-[#111111]">
             Bắt đầu cuộc gọi với AI chỉ trong 3 bước đơn giản
           </h2>
@@ -67,13 +65,13 @@ export function HowItWorksSection({
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-3 sm:gap-6 md:grid-cols-3">
           {STEPS.map((item) => {
             const Icon = item.icon;
             return (
               <article
                 key={item.step}
-                className="flex flex-col justify-between rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-6"
+                className="flex flex-col justify-between rounded-xl border border-[#e5e7eb] bg-[#ffffff] p-5 sm:p-6"
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between">
@@ -114,7 +112,7 @@ export function HowItWorksSection({
             type="button"
             onClick={() => setInspectorOpen((prev) => !prev)}
             aria-expanded={inspectorOpen}
-            className="flex w-full items-center justify-between px-5 py-4 text-left transition hover:bg-[#f8f9fa] cursor-pointer"
+            className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:px-5 transition hover:bg-[#f8f9fa] cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
               <Code2 className="h-4 w-4 text-[#111111]" aria-hidden="true" />
@@ -131,8 +129,8 @@ export function HowItWorksSection({
           </button>
 
           {inspectorOpen && (
-            <div className="grid gap-4 border-t border-[#e5e7eb] bg-[#f8f9fa] p-5 lg:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid min-w-0 gap-4 border-t border-[#e5e7eb] bg-[#f8f9fa] p-3 sm:p-5 lg:grid-cols-2">
+              <div className="min-w-0 space-y-2">
                 <h4 className="text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
                   Session &amp; Client JWT Claims
                 </h4>
@@ -158,7 +156,7 @@ export function HowItWorksSection({
                 </pre>
               </div>
 
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <h4 className="text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
                   Event Log
                 </h4>
