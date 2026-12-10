@@ -31,7 +31,7 @@ export function Navbar({ health, healthError, onStartDemoClick, isCallBusy }: Na
     <header className="sticky top-0 z-30 h-16 border-b border-[#e5e7eb] bg-[#ffffff]/95 backdrop-blur-xs">
       <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-4 sm:px-8">
         <div className="flex items-center gap-3">
-          <a href="#" className="flex items-center">
+          <a href="#/" aria-label="Về trang chọn demo" className="flex items-center">
             <img
               src="/logo/logo_web_light.png"
               alt="Firetell"
