@@ -5,6 +5,7 @@ import { HowItWorksSection } from "../components/HowItWorksSection";
 import { Navbar } from "../components/Navbar";
 import { PhoneCallModal } from "../components/PhoneCallModal";
 import { VoiceHeroVisual } from "../components/VoiceHeroVisual";
+import { BROWSER_CALL_ENABLED, HOTLINE_NUMBER } from "../featureFlags";
 import { useFiretellVoiceCall } from "../hooks/useFiretellVoiceCall";
 import { fetchBackendHealth } from "../services/voiceDemoApi";
 import type { HealthStatusResponse } from "../types/call";
@@ -117,6 +118,8 @@ export function RideBookingDemo() {
     };
   }, [isCallBusy]);
 
+  const openCallModal = BROWSER_CALL_ENABLED ? () => setIsModalOpen(true) : undefined;
+
   const handlePhoneSubmit = (phoneNumber: string) => {
     setIsModalOpen(false);
     void startDemoCall(phoneNumber);
@@ -130,7 +133,7 @@ export function RideBookingDemo() {
       <Navbar
         health={health}
         healthError={healthError}
-        onStartDemoClick={() => setIsModalOpen(true)}
+        onStartDemoClick={openCallModal}
         isCallBusy={isCallBusy}
       />
 
@@ -147,13 +150,14 @@ export function RideBookingDemo() {
               </h1>
 
               <p className="max-w-xl text-[16px] leading-relaxed text-[#374151] sm:text-[17px]">
-                Được xây dựng trên hạ tầng thoại của Firetell, trợ lý Voice AI cho phép bạn gọi
-                trực tiếp trên trình duyệt hoặc gọi trực tiếp đến số{" "}
+                Được xây dựng trên hạ tầng thoại của Firetell, trợ lý Voice AI cho phép bạn{" "}
+                {BROWSER_CALL_ENABLED ? "gọi trực tiếp trên trình duyệt hoặc " : ""}gọi trực tiếp
+                đến số{" "}
                 <a
-                  href="tel:02473003845"
+                  href={`tel:${HOTLINE_NUMBER}`}
                   className="tabular-nums font-semibold text-[#111111] underline decoration-[#d1d5db] underline-offset-4 transition hover:decoration-[#111111]"
                 >
-                  02473003845
+                  {HOTLINE_NUMBER}
                 </a>{" "}
                 — trò chuyện tiếng Việt tự nhiên như nhân viên tổng đài thực thụ, hoạt động 24/7.
               </p>
@@ -164,10 +168,12 @@ export function RideBookingDemo() {
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
                   <span>Nghe – hiểu tiếng Việt tự nhiên, phản hồi mượt mà theo ngữ cảnh</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <Waves className="mt-0.5 h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
-                  <span>Hiển thị phụ đề trực tiếp và tóm tắt nội dung sau cuộc gọi</span>
-                </li>
+                {BROWSER_CALL_ENABLED && (
+                  <li className="flex items-start gap-2.5">
+                    <Waves className="mt-0.5 h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
+                    <span>Hiển thị phụ đề trực tiếp và tóm tắt nội dung sau cuộc gọi</span>
+                  </li>
+                )}
                 <li className="flex items-start gap-2.5">
                   <PhoneForwarded className="mt-0.5 h-4 w-4 shrink-0 text-[#10b981]" aria-hidden="true" />
                   <span>Chuyển máy nhân viên theo ngữ cảnh</span>
@@ -179,23 +185,32 @@ export function RideBookingDemo() {
                 ref={heroCtaRef}
                 className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:pt-2"
               >
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(true)}
-                  disabled={isCallBusy}
-                  className="firetell-btn-primary h-13 px-6 text-[16px] sm:h-12 sm:text-[15px]"
-                >
-                  <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                  <span>{isCallBusy ? "Cuộc gọi đang diễn ra..." : "Gọi thử trên trình duyệt"}</span>
-                </button>
+                {BROWSER_CALL_ENABLED && (
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(true)}
+                    disabled={isCallBusy}
+                    className="firetell-btn-primary h-13 px-6 text-[16px] sm:h-12 sm:text-[15px]"
+                  >
+                    <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                    <span>{isCallBusy ? "Cuộc gọi đang diễn ra..." : "Gọi thử trên trình duyệt"}</span>
+                  </button>
+                )}
 
-                <a href="tel:02473003845" className="firetell-btn-secondary tabular-nums h-13 sm:h-12">
-                  <Phone className="h-4 w-4 text-[#111111]" aria-hidden="true" />
-                  <span>Gọi 02473003845</span>
+                <a
+                  href={`tel:${HOTLINE_NUMBER}`}
+                  className={`${
+                    BROWSER_CALL_ENABLED
+                      ? "firetell-btn-secondary"
+                      : "firetell-btn-primary px-6 text-[16px] sm:text-[15px]"
+                  } tabular-nums h-13 sm:h-12`}
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>Gọi {HOTLINE_NUMBER}</span>
                 </a>
               </div>
 
-              {health && !health.configured && (
+              {BROWSER_CALL_ENABLED && health && !health.configured && (
                 <div className="rounded-xl border border-[#fde68a] bg-[#fffbeb] p-3.5 text-[13px] text-[#92400e]">
                   <strong>Thông báo:</strong> Hệ thống demo đang chờ kết nối tổng đài. Bạn vẫn có
                   thể bấm <strong>Gọi thử ngay</strong> để xem trước giao diện nhập số điện thoại.
@@ -209,7 +224,7 @@ export function RideBookingDemo() {
               className={`scroll-mt-20 lg:col-span-6 ${isIdle ? "" : "max-lg:order-first"}`}
             >
               {isIdle ? (
-                <VoiceHeroVisual onStartDemoClick={() => setIsModalOpen(true)} />
+                <VoiceHeroVisual onStartDemoClick={openCallModal} />
               ) : (
                 <ActiveCallConsole
                   phase={phase}
@@ -240,15 +255,17 @@ export function RideBookingDemo() {
           </div>
         </section>
 
-        <HowItWorksSection
-          phase={phase}
-          tokenInfo={tokenInfo}
-          jwtClaims={jwtClaims}
-          callId={callId}
-          iceState={iceState}
-          sseState={sseState}
-          logs={logs}
-        />
+        {BROWSER_CALL_ENABLED && (
+          <HowItWorksSection
+            phase={phase}
+            tokenInfo={tokenInfo}
+            jwtClaims={jwtClaims}
+            callId={callId}
+            iceState={iceState}
+            sseState={sseState}
+            logs={logs}
+          />
+        )}
       </main>
 
       <footer className="border-t border-[#e5e7eb] bg-[#101010] pt-8 pb-28 text-[13px] text-[#a1a1aa] lg:pb-8">
@@ -294,28 +311,38 @@ export function RideBookingDemo() {
       {/* Mobile sticky CTA — visitors arrive via QR code on their phones */}
       {isIdle && !isHeroCtaVisible && (
         <div className="firetell-safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-[#e5e7eb] bg-[#ffffff]/95 px-4 pt-3 backdrop-blur-xs lg:hidden">
-          <div className="grid grid-cols-[1fr_auto] gap-2.5">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="firetell-btn-primary h-12 text-[15px]"
-            >
-              <PhoneCall className="h-4 w-4" aria-hidden="true" />
-              <span>Gọi thử trên trình duyệt</span>
-            </button>
+          {BROWSER_CALL_ENABLED ? (
+            <div className="grid grid-cols-[1fr_auto] gap-2.5">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="firetell-btn-primary h-12 text-[15px]"
+              >
+                <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                <span>Gọi thử trên trình duyệt</span>
+              </button>
+              <a
+                href={`tel:${HOTLINE_NUMBER}`}
+                aria-label={`Gọi ${HOTLINE_NUMBER}`}
+                className="firetell-btn-secondary h-12 w-12 px-0"
+              >
+                <Phone className="h-4 w-4 text-[#111111]" aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
             <a
-              href="tel:02473003845"
-              aria-label="Gọi 02473003845"
-              className="firetell-btn-secondary h-12 w-12 px-0"
+              href={`tel:${HOTLINE_NUMBER}`}
+              className="firetell-btn-primary tabular-nums h-12 w-full text-[15px]"
             >
-              <Phone className="h-4 w-4 text-[#111111]" aria-hidden="true" />
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>Gọi {HOTLINE_NUMBER}</span>
             </a>
-          </div>
+          )}
         </div>
       )}
 
       <PhoneCallModal
-        isOpen={isModalOpen}
+        isOpen={BROWSER_CALL_ENABLED && isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSubmitPhone={handlePhoneSubmit}
         isSubmitting={phase === "requesting_token"}

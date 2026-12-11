@@ -1,7 +1,9 @@
-import { PhoneCall } from "lucide-react";
+import { Phone, PhoneCall } from "lucide-react";
+import { BROWSER_CALL_ENABLED, HOTLINE_NUMBER } from "../featureFlags";
 
 interface VoiceHeroVisualProps {
-  onStartDemoClick: () => void;
+  /** Bỏ trống để chỉ hiển thị nút gọi hotline */
+  onStartDemoClick?: () => void;
 }
 
 const SAMPLE_TRANSCRIPT = [
@@ -20,7 +22,7 @@ const SAMPLE_TRANSCRIPT = [
 const SPECS = [
   { label: "Ngôn ngữ", value: "Tiếng Việt" },
   { label: "Hoạt động", value: "24/7" },
-  { label: "Kênh gọi", value: "Web · Hotline" },
+  { label: "Kênh gọi", value: BROWSER_CALL_ENABLED ? "Web · Hotline" : "Hotline" },
   { label: "Sau cuộc gọi", value: "Phụ đề & tóm tắt" },
 ];
 
@@ -92,23 +94,38 @@ export function VoiceHeroVisual({ onStartDemoClick }: VoiceHeroVisualProps) {
 
       {/* Action */}
       <div className="flex flex-col gap-3 border-t border-[#e5e7eb] bg-[#fafafa] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] text-[#6b7280]">
-          Hoặc gọi hotline{" "}
-          <a
-            href="tel:02473003845"
-            className="tabular-nums font-semibold text-[#111111] underline decoration-[#d1d5db] underline-offset-2 hover:decoration-[#111111]"
-          >
-            02473003845
-          </a>
-        </p>
-        <button
-          type="button"
-          onClick={onStartDemoClick}
-          className="firetell-btn-primary h-11 w-full px-4 text-[14px] sm:h-10 sm:w-auto sm:text-[13px]"
-        >
-          <PhoneCall className="h-4 w-4" aria-hidden="true" />
-          <span>Bắt đầu cuộc gọi</span>
-        </button>
+        {onStartDemoClick ? (
+          <>
+            <p className="text-[13px] text-[#6b7280]">
+              Hoặc gọi hotline{" "}
+              <a
+                href={`tel:${HOTLINE_NUMBER}`}
+                className="tabular-nums font-semibold text-[#111111] underline decoration-[#d1d5db] underline-offset-2 hover:decoration-[#111111]"
+              >
+                {HOTLINE_NUMBER}
+              </a>
+            </p>
+            <button
+              type="button"
+              onClick={onStartDemoClick}
+              className="firetell-btn-primary h-11 w-full px-4 text-[14px] sm:h-10 sm:w-auto sm:text-[13px]"
+            >
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              <span>Bắt đầu cuộc gọi</span>
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="text-[13px] text-[#6b7280]">Gọi hotline để trò chuyện với trợ lý AI</p>
+            <a
+              href={`tel:${HOTLINE_NUMBER}`}
+              className="firetell-btn-primary tabular-nums h-11 w-full px-4 text-[14px] sm:h-10 sm:w-auto sm:text-[13px]"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>Gọi {HOTLINE_NUMBER}</span>
+            </a>
+          </>
+        )}
       </div>
     </div>
   );
