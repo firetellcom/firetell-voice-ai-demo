@@ -1,4 +1,5 @@
-import { ExternalLink, PhoneCall } from "lucide-react";
+import { ExternalLink, Phone, PhoneCall } from "lucide-react";
+import { HOTLINE_NUMBER } from "../featureFlags";
 import type { HealthStatusResponse } from "../types/call";
 
 const GITHUB_REPO_URL = "https://github.com/firetellcom/firetell-voice-ai-demo";
@@ -6,7 +7,8 @@ const GITHUB_REPO_URL = "https://github.com/firetellcom/firetell-voice-ai-demo";
 interface NavbarProps {
   health: HealthStatusResponse | null;
   healthError: boolean;
-  onStartDemoClick: () => void;
+  /** Bỏ trống để ẩn nút gọi trên trình duyệt và hiển thị nút gọi hotline */
+  onStartDemoClick?: () => void;
   isCallBusy: boolean;
 }
 
@@ -74,15 +76,26 @@ export function Navbar({ health, healthError, onStartDemoClick, isCallBusy }: Na
             <ExternalLink className="h-3 w-3 text-[#6b7280]" aria-hidden="true" />
           </a>
 
-          <button
-            type="button"
-            onClick={onStartDemoClick}
-            disabled={isCallBusy}
-            className="firetell-btn-primary h-10 px-4 text-[14px] sm:h-9 sm:text-[13px]"
-          >
-            <PhoneCall className="h-4 w-4" aria-hidden="true" />
-            <span>Gọi thử</span>
-          </button>
+          {onStartDemoClick ? (
+            <button
+              type="button"
+              onClick={onStartDemoClick}
+              disabled={isCallBusy}
+              className="firetell-btn-primary h-10 px-4 text-[14px] sm:h-9 sm:text-[13px]"
+            >
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              <span>Gọi thử</span>
+            </button>
+          ) : (
+            <a
+              href={`tel:${HOTLINE_NUMBER}`}
+              aria-label={`Gọi ${HOTLINE_NUMBER}`}
+              className="firetell-btn-primary h-10 px-4 text-[14px] sm:h-9 sm:text-[13px]"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>Gọi hotline</span>
+            </a>
+          )}
         </div>
       </div>
     </header>

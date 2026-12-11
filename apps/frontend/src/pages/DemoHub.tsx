@@ -1,5 +1,6 @@
 import { ArrowRight, Car, ExternalLink, ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
+import { BROWSER_CALL_ENABLED } from "../featureFlags";
 
 const RIDE_BOOKING_HREF = "#/dat-xe";
 const ECOMMERCE_DEMO_URL = "https://ecommerce-ai-demo-vi.firetell.com";
@@ -86,9 +87,13 @@ export function DemoHub() {
               href={RIDE_BOOKING_HREF}
               icon={<Car className="h-6 w-6" />}
               iconBg="bg-[#fed7aa]"
-              tag="Gọi trên trình duyệt"
+              tag={BROWSER_CALL_ENABLED ? "Gọi trên trình duyệt" : "Gọi qua hotline"}
               title="Đặt xe với Voice Agent"
-              description="Gọi trực tiếp tới tổng đài AI để đặt xe: nghe – hiểu tiếng Việt, hiển thị phụ đề trực tiếp và tóm tắt cuộc gọi."
+              description={
+                BROWSER_CALL_ENABLED
+                  ? "Gọi trực tiếp tới tổng đài AI để đặt xe: nghe – hiểu tiếng Việt, hiển thị phụ đề trực tiếp và tóm tắt cuộc gọi."
+                  : "Gọi hotline tới tổng đài AI để đặt xe: nghe – hiểu tiếng Việt tự nhiên và chuyển máy nhân viên khi cần."
+              }
               cta="Bắt đầu trải nghiệm"
             />
             <DemoOptionCard
